@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post | WOW-VERSE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav-header">
+    <div class="nav-left">
+      <div class="logo">WOW-VERSE 🎮</div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTAINER -->
+  <main class="page-wrapper">
+
+    <!-- POST CARD -->
+    <section id="postContainer" class="post-view-card">
+      <!-- Filled by JS -->
+    </section>
+
+    <!-- COMMENTS SECTION -->
+    <section class="comments-section">
+
+      <h3>Comments</h3>
+
+      <!-- ADD COMMENT -->
+      <div class="comment-box">
+        <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+        <button id="addCommentBtn" class="btn primary">Post Comment</button>
+      </div>
+      
+      <button id="summarizeBtn" class="btn primary">
+      🧠 Summarize Comments
+      </button>
+
+      <div id="summaryBox" class="post-view-card" style="display:none; margin-bottom:20px;">
+        <h4>AI Summary</h4>
+        <p id="summaryText"></p>
+      </div>
+
+      <!-- COMMENTS LIST -->
+      <div id="commentsContainer" class="comments-list"></div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/post.js"></script>
+
+</body>
+</html>

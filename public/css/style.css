@@ -1,0 +1,289 @@
+/* BASE RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #020617, #020617);
+  color: white;
+}
+
+/* HEADER */
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #020617;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.logo {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+.nav-links a {
+  margin-right: 14px;
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 14px;
+}
+.nav-links a.active {
+  color: #fff;
+  font-weight: 600;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#searchInput {
+  width: 300px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+
+
+/* BUTTONS */
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+.btn.primary {
+  background: #06b6d4;
+  color: #041024;
+}
+.btn.ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(90deg, rgba(3,7,18,0.6), rgba(8,13,30,0.3));
+  padding: 36px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #e6eef7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hero-content h2 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: #c9d8e6;
+  margin-top: 6px;
+}
+
+/* WIDE LAYOUT */
+.layout-wide {
+  max-width: 1100px;
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  gap: 20px;
+  padding: 0 12px;
+}
+
+.sidebar {
+  background: rgba(255,255,255,0.03);
+  padding: 14px;
+  border-radius: 10px;
+  color: #cfe6ff;
+}
+.sidebar h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+.sidebar ul { list-style: none; }
+.sidebar li {
+  padding: 8px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 6px 0;
+  transition: 0.15s;
+}
+.sidebar li:hover { background: rgba(255,255,255,0.03); }
+.trending-list li { font-size: 13px; color: #d9eefc; margin: 8px 0; }
+
+/* MAIN CONTENT */
+.content { min-height: 200px; }
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 16px;
+}
+
+/* CREATE CARD (dashboard) */
+.create-card { padding: 18px; }
+.create-card label { display:block; font-size:13px; color:#274155; margin-top:10px; }
+.create-card input, .create-card textarea, .create-card select {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #e6f0fb;
+  margin-top:6px;
+  font-size:14px;
+}
+.create-card textarea { min-height:120px; resize:vertical; }
+
+.dashboard-games button, .dashboard-games select { cursor:pointer; }
+
+/* POST CARD */
+.post-card {
+  background: linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+  padding: 12px;
+  border-radius: 10px;
+  color: #041024;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.post-card .thumb {
+  height: 140px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#06b6d4,#7c3aed);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+.post-card h4 { font-size: 16px; }
+.post-card p { font-size: 14px; color: #334155; height: 46px; overflow: hidden; }
+.post-meta { font-size: 12px; color: #64748b; }
+.post-tags { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+.tag { background: rgba(3,7,18,0.05); padding:4px 8px; border-radius: 999px; font-size:12px; }
+.post-stats { display:flex; gap:12px; align-items:center; font-size:13px; color:#475569; }
+.post-actions { margin-top:8px; display:flex; gap:10px; }
+.post-actions a, .post-actions button { background: #0ea5a8; color: #041024; padding:8px 10px; border-radius:8px; text-decoration:none; font-weight:600; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .layout-wide { grid-template-columns: 1fr; }
+  .hero-content { flex-direction: column; align-items: flex-start; }
+  #searchInput { width: 180px; }
+}
+
+/* MODAL: keep previous behaviors but adjust styles */
+.modal-content { background: #fff; color: #041024; }
+.modal-content input, .modal-content textarea { background: #f6fbff; border: 1px solid #e6f0fb; color: #041024; }
+
+/* utility */
+a { color: inherit; }
+/* Fallback for pages not using hero */
+.page-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 12px;
+}
+
+/* ================= POST PAGE ================= */
+
+.page-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* POST VIEW */
+.post-view-card {
+  background: linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+  color: #041024;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(2,6,23,0.45);
+  margin-bottom: 32px;
+}
+
+.post-view-card h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.post-view-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.post-view-card .post-meta {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* COMMENTS */
+.comments-section {
+  background: rgba(255,255,255,0.03);
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.comments-section h3 {
+  margin-bottom: 12px;
+}
+
+/* COMMENT INPUT */
+.comment-box textarea {
+  width: 100%;
+  min-height: 90px;
+  border-radius: 10px;
+  padding: 12px;
+  border: none;
+  margin-bottom: 10px;
+  resize: vertical;
+}
+
+.comment-box button {
+  margin-bottom: 20px;
+}
+
+/* COMMENT LIST */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-card {
+  background: linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+  color: #041024;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.comment-card p {
+  margin-bottom: 6px;
+}
+
+.comment-card .comment-meta {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+}
+

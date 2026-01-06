@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WOW-VERSE Forum</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+  <header class="nav-header">
+    <div class="nav-left">
+      <h1 class="logo">WOW-VERSE</h1>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="forum.html" class="active">Forum</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <input id="searchInput" placeholder="Search topics, posts, tags...">
+      <button class="btn ghost" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2 id="forumTitle">Forum</h2>
+      <p class="hero-sub">Discuss strategies, share clips, and connect with players.</p>
+      <button class="btn primary" onclick="goDashboard()">Create Post</button>
+    </div>
+  </section>
+
+  <div class="main-container layout-wide">
+
+    <aside class="sidebar left">
+      <h3>Games</h3>
+      <ul>
+        <li onclick="filterGame('valorant')">Valorant</li>
+        <li onclick="filterGame('bgmi')">BGMI</li>
+        <li onclick="filterGame('cs2')">CS2</li>
+        <li onclick="filterGame('freefire')">Free Fire</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div id="postsContainer" class="posts-grid"></div>
+    </main>
+
+    <aside class="sidebar right">
+      <h3>Trending</h3>
+      <ul class="trending-list">
+        <li>Best crosshair settings</li>
+        <li>Patch notes discussion</li>
+        <li>Pro player setups</li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/forum.js"></script>
+
+</body>
+</html>

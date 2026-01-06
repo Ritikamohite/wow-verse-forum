@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | WOW-VERSE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="nav-header">
+    <div class="nav-left">
+      <div class="logo">WOW-VERSE 🎮</div>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn ghost" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="hero-sub">Select a game forum or create a new post</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN LAYOUT ================= -->
+  <section class="layout-wide">
+
+    <!-- ===== LEFT SIDEBAR : GAME SECTIONS ===== -->
+    <aside class="sidebar">
+      <h3>Game Forums</h3>
+      <ul>
+        <li onclick="goForum('valorant')">🎯 Valorant</li>
+        <li onclick="goForum('bgmi')">🔥 BGMI</li>
+        <li onclick="goForum('cs2')">💣 CS2</li>
+        <li onclick="goForum('freefire')">🎮 Free Fire</li>
+      </ul>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="content">
+
+      <!-- CREATE POST SECTION -->
+      <div class="card create-card">
+        <h3>Create a Post</h3>
+
+        <label>Game</label>
+        <select id="game">
+          <option value="valorant">Valorant</option>
+          <option value="bgmi">BGMI</option>
+          <option value="cs2">CS2</option>
+          <option value="freefire">Free Fire</option>
+        </select>
+
+        <label>Post Title</label>
+        <input id="title" placeholder="Enter post title">
+
+        <label>Post Content</label>
+        <textarea id="content" placeholder="Write your post..."></textarea>
+
+        <button id="createPost" class="btn primary">
+          Publish Post
+        </button>
+      </div>
+      <!-- ================= RECENT POSTS ================= -->
+      <div class="card">
+        <h3>Latest Posts</h3>
+
+        <div id="dashboardPosts" class="posts-grid">
+          <!-- Posts will be injected here -->
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===== RIGHT SIDEBAR : INFO ===== -->
+    <aside class="sidebar">
+      <h3>Guidelines</h3>
+      <ul class="trending-list">
+        <li>✔ Keep discussions respectful</li>
+        <li>✔ Use relevant game tags</li>
+        <li>✔ Avoid spam</li>
+      </ul>
+    </aside>
+
+  </section>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+
+</body>
+</html>
